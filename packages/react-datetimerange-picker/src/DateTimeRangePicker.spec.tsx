@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { assert, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import { act } from 'react';
@@ -62,8 +62,9 @@ describe('DateTimeRangePicker', () => {
       </form>,
     );
 
-    const form = container.querySelector('form') as HTMLFormElement;
+    const form = container.querySelector('form');
     const customInputs = container.querySelectorAll('[data-input="true"]');
+    assert(form);
 
     expect(customInputs).toHaveLength(14);
 
@@ -124,11 +125,10 @@ describe('DateTimeRangePicker', () => {
 
     const calendarButton = page.getByTestId('calendar-button');
     const clearButton = page.getByTestId('clear-button');
-    const dateTimeInputs = container.querySelectorAll(
+    const [dateTimeFromInput, dateTimeToInput] = container.querySelectorAll(
       '.react-datetimerange-picker__inputGroup',
-    ) as unknown as [HTMLDivElement, HTMLDivElement];
-
-    const [dateTimeFromInput, dateTimeToInput] = dateTimeInputs;
+    );
+    assert(dateTimeFromInput && dateTimeToInput);
 
     const nativeFromInput = dateTimeFromInput.querySelector('input[type="datetime-local"]');
     const dayFromInput = dateTimeFromInput.querySelector('input[name="day"]');
@@ -180,11 +180,10 @@ describe('DateTimeRangePicker', () => {
       <DateTimeRangePicker {...defaultProps} {...placeholderProps} maxDetail="second" />,
     );
 
-    const dateTimeInputs = container.querySelectorAll(
+    const [dateTimeFromInput, dateTimeToInput] = container.querySelectorAll(
       '.react-datetimerange-picker__inputGroup',
-    ) as unknown as [HTMLDivElement, HTMLDivElement];
-
-    const [dateTimeFromInput, dateTimeToInput] = dateTimeInputs;
+    );
+    assert(dateTimeFromInput && dateTimeToInput);
 
     const dayFromInput = dateTimeFromInput.querySelector('input[name="day"]');
     const monthFromInput = dateTimeFromInput.querySelector('input[name="month"]');
@@ -973,9 +972,8 @@ describe('DateTimeRangePicker', () => {
   it('closes Calendar when changing value by default', async () => {
     const { container } = await render(<DateTimeRangePicker {...defaultProps} isCalendarOpen />);
 
-    const [firstTile, secondTile] = container.querySelectorAll(
-      '.react-calendar__tile',
-    ) as unknown as [HTMLButtonElement, HTMLButtonElement];
+    const [firstTile, secondTile] = container.querySelectorAll('.react-calendar__tile');
+    assert(firstTile && secondTile);
 
     await act(async () => {
       await userEvent.click(firstTile);
@@ -995,9 +993,8 @@ describe('DateTimeRangePicker', () => {
       <DateTimeRangePicker {...defaultProps} closeWidgets isCalendarOpen />,
     );
 
-    const [firstTile, secondTile] = container.querySelectorAll(
-      '.react-calendar__tile',
-    ) as unknown as [HTMLButtonElement, HTMLButtonElement];
+    const [firstTile, secondTile] = container.querySelectorAll('.react-calendar__tile');
+    assert(firstTile && secondTile);
 
     await act(async () => {
       await userEvent.click(firstTile);
@@ -1017,9 +1014,8 @@ describe('DateTimeRangePicker', () => {
       <DateTimeRangePicker {...defaultProps} closeWidgets={false} isCalendarOpen />,
     );
 
-    const [firstTile, secondTile] = container.querySelectorAll(
-      '.react-calendar__tile',
-    ) as unknown as [HTMLButtonElement, HTMLButtonElement];
+    const [firstTile, secondTile] = container.querySelectorAll('.react-calendar__tile');
+    assert(firstTile && secondTile);
 
     await act(async () => {
       await userEvent.click(firstTile);
@@ -1045,9 +1041,8 @@ describe('DateTimeRangePicker', () => {
       />,
     );
 
-    const [firstTile, secondTile] = container.querySelectorAll(
-      '.react-calendar__tile',
-    ) as unknown as [HTMLButtonElement, HTMLButtonElement];
+    const [firstTile, secondTile] = container.querySelectorAll('.react-calendar__tile');
+    assert(firstTile && secondTile);
 
     await act(async () => {
       await userEvent.click(firstTile);
@@ -1133,9 +1128,9 @@ describe('DateTimeRangePicker', () => {
     );
 
     // Navigate up the calendar
-    const drillUpButton = container.querySelector(
-      '.react-calendar__navigation__label',
-    ) as HTMLButtonElement;
+    const drillUpButton = container.querySelector('.react-calendar__navigation__label');
+    assert(drillUpButton);
+
     await userEvent.click(drillUpButton); // To year 2018
     await userEvent.click(drillUpButton); // To 2011 – 2020 decade
 
@@ -1186,9 +1181,9 @@ describe('DateTimeRangePicker', () => {
     );
 
     // Navigate up the calendar
-    const drillUpButton = container.querySelector(
-      '.react-calendar__navigation__label',
-    ) as HTMLButtonElement;
+    const drillUpButton = container.querySelector('.react-calendar__navigation__label');
+    assert(drillUpButton);
+
     await userEvent.click(drillUpButton); // To year 2018
     await userEvent.click(drillUpButton); // To 2011 – 2020 decade
 
@@ -1243,9 +1238,9 @@ describe('DateTimeRangePicker', () => {
     await userEvent.click(seventeenthButton);
 
     // Navigate up the calendar
-    const drillUpButton = container.querySelector(
-      '.react-calendar__navigation__label',
-    ) as HTMLButtonElement;
+    const drillUpButton = container.querySelector('.react-calendar__navigation__label');
+    assert(drillUpButton);
+
     await userEvent.click(drillUpButton); // To year 2018
     await userEvent.click(drillUpButton); // To 2011 – 2020 decade
 
@@ -1289,9 +1284,9 @@ describe('DateTimeRangePicker', () => {
     await userEvent.click(seventeenthButton);
 
     // Navigate up the calendar
-    const drillUpButton = container.querySelector(
-      '.react-calendar__navigation__label',
-    ) as HTMLButtonElement;
+    const drillUpButton = container.querySelector('.react-calendar__navigation__label');
+    assert(drillUpButton);
+
     await userEvent.click(drillUpButton); // To year 2018
     await userEvent.click(drillUpButton); // To 2011 – 2020 decade
 
