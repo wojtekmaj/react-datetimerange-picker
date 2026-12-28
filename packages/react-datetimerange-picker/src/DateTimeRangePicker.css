@@ -20,16 +20,21 @@
 .react-datetimerange-picker__wrapper {
   display: flex;
   flex-grow: 1;
-  flex-shrink: 0;
+  flex-wrap: wrap;
   align-items: center;
   border: thin solid gray;
 }
 
 .react-datetimerange-picker__inputGroup {
   min-width: calc(4px + (4px * 3) + 0.54em * 6 + 0.217em * 2);
-  height: 100%;
+  align-self: stretch;
+  white-space: nowrap;
   flex-grow: 1;
   padding: 0 2px;
+}
+
+.react-datetimerange-picker__inputGroup:first-child {
+  flex-grow: 0;
 }
 
 .react-datetimerange-picker__inputGroup__divider {
@@ -79,6 +84,11 @@
   -webkit-appearance: menulist;
   -moz-appearance: menulist;
   appearance: menulist;
+}
+
+.react-datetimerange-picker__buttons {
+  display: flex;
+  margin-inline-start: auto;
 }
 
 .react-datetimerange-picker__button {

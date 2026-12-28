@@ -798,33 +798,35 @@ export default function DateTimeRangePicker(props: DateTimeRangePickerProps): Re
           {rangeDivider}
         </span>
         <DateTimeInput {...commonProps} name={`${name}_to`} onChange={onChangeTo} value={valueTo} />
-        {clearIcon !== null && (
-          <button
-            aria-label={clearAriaLabel}
-            className={`${baseClassName}__clear-button ${baseClassName}__button`}
-            data-testid="clear-button"
-            disabled={disabled}
-            onClick={clear}
-            onFocus={stopPropagation}
-            type="button"
-          >
-            {typeof clearIcon === 'function' ? createElement(clearIcon) : clearIcon}
-          </button>
-        )}
-        {calendarIcon !== null && !disableCalendar && (
-          <button
-            aria-expanded={isCalendarOpen || false}
-            aria-label={calendarAriaLabel}
-            className={`${baseClassName}__calendar-button ${baseClassName}__button`}
-            data-testid="calendar-button"
-            disabled={disabled}
-            onClick={toggleCalendar}
-            onFocus={stopPropagation}
-            type="button"
-          >
-            {typeof calendarIcon === 'function' ? createElement(calendarIcon) : calendarIcon}
-          </button>
-        )}
+        <div className={`${baseClassName}__buttons`}>
+          {clearIcon !== null && (
+            <button
+              aria-label={clearAriaLabel}
+              className={`${baseClassName}__clear-button ${baseClassName}__button`}
+              data-testid="clear-button"
+              disabled={disabled}
+              onClick={clear}
+              onFocus={stopPropagation}
+              type="button"
+            >
+              {typeof clearIcon === 'function' ? createElement(clearIcon) : clearIcon}
+            </button>
+          )}
+          {calendarIcon !== null && !disableCalendar && (
+            <button
+              aria-expanded={isCalendarOpen || false}
+              aria-label={calendarAriaLabel}
+              className={`${baseClassName}__calendar-button ${baseClassName}__button`}
+              data-testid="calendar-button"
+              disabled={disabled}
+              onClick={toggleCalendar}
+              onFocus={stopPropagation}
+              type="button"
+            >
+              {typeof calendarIcon === 'function' ? createElement(calendarIcon) : calendarIcon}
+            </button>
+          )}
+        </div>
       </div>
     );
   }
