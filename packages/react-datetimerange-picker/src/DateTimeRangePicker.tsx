@@ -466,11 +466,13 @@ export default function DateTimeRangePicker(props: DateTimeRangePickerProps): Re
     ...otherProps
   } = props;
 
+  const [clockIndex, setClockIndex] = useState<0 | 1>(0);
   const [isCalendarOpenState, setIsCalendarOpen] = useState<boolean | null>(isCalendarOpenProps);
   const [isClockOpenState, setIsClockOpen] = useState<boolean | null>(isClockOpenProps);
   const isCalendarOpen = disabled ? null : isCalendarOpenState;
   const isClockOpen = disabled ? null : isClockOpenState;
   const wrapper = useRef<HTMLDivElement>(null);
+  const rangeDividerRef = useRef<HTMLSpanElement>(null);
   const calendarWrapper = useRef<HTMLDivElement>(null);
   const clockWrapper = useRef<HTMLDivElement>(null);
 
@@ -636,6 +638,8 @@ export default function DateTimeRangePicker(props: DateTimeRangePickerProps): Re
   }
 
   function onFocus(event: React.FocusEvent<HTMLInputElement>) {
+    setClockIndex(rangeDividerRef.current?.nextElementSibling?.contains(event.target) ? 1 : 0);
+
     if (onFocusProps) {
       onFocusProps(event);
     }
@@ -794,7 +798,11 @@ export default function DateTimeRangePicker(props: DateTimeRangePickerProps): Re
           onChange={onChangeFrom}
           value={valueFrom}
         />
-        <span className={`${baseClassName}__range-divider`} data-testid="range-divider">
+        <span
+          ref={rangeDividerRef}
+          className={`${baseClassName}__range-divider`}
+          data-testid="range-divider"
+        >
           {rangeDivider}
         </span>
         <DateTimeInput {...commonProps} name={`${name}_to`} onChange={onChangeTo} value={valueTo} />
@@ -875,7 +883,7 @@ export default function DateTimeRangePicker(props: DateTimeRangePickerProps): Re
     const className = `${baseClassName}__clock`;
     const classNames = clsx(className, `${className}--${isClockOpen ? 'open' : 'closed'}`);
 
-    const [valueFrom] = Array.isArray(value) ? value : [value];
+    const clockValue = (Array.isArray(value) ? value : [value])[clockIndex];
 
     const maxDetailIndex = allViews.indexOf(maxDetail);
 
@@ -884,7 +892,7 @@ export default function DateTimeRangePicker(props: DateTimeRangePickerProps): Re
         locale={locale}
         renderMinuteHand={maxDetailIndex > 0}
         renderSecondHand={maxDetailIndex > 1}
-        value={valueFrom}
+        value={clockValue}
         {...clockProps}
       />
     );
