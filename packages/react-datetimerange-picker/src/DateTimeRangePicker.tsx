@@ -468,8 +468,8 @@ export default function DateTimeRangePicker(props: DateTimeRangePickerProps): Re
 
   const [isCalendarOpenState, setIsCalendarOpen] = useState<boolean | null>(isCalendarOpenProps);
   const [isClockOpenState, setIsClockOpen] = useState<boolean | null>(isClockOpenProps);
-  const isCalendarOpen = disabled ? null : isCalendarOpenState;
-  const isClockOpen = disabled ? null : isClockOpenState;
+  const isCalendarOpen = disabled || disableCalendar ? null : isCalendarOpenState;
+  const isClockOpen = disabled || disableClock ? null : isClockOpenState;
   const wrapper = useRef<HTMLDivElement>(null);
   const calendarWrapper = useRef<HTMLDivElement>(null);
   const clockWrapper = useRef<HTMLDivElement>(null);
@@ -653,7 +653,7 @@ export default function DateTimeRangePicker(props: DateTimeRangePickerProps): Re
       case 'day':
       case 'month':
       case 'year': {
-        if (isCalendarOpen) {
+        if (disableCalendar || isCalendarOpen) {
           return;
         }
 
@@ -664,7 +664,7 @@ export default function DateTimeRangePicker(props: DateTimeRangePickerProps): Re
       case 'hour24':
       case 'minute':
       case 'second': {
-        if (isClockOpen) {
+        if (disableClock || isClockOpen) {
           return;
         }
 
@@ -830,7 +830,7 @@ export default function DateTimeRangePicker(props: DateTimeRangePickerProps): Re
   }
 
   function renderCalendar() {
-    if (!isCalendarOpen || disableCalendar) {
+    if (!isCalendarOpen) {
       return null;
     }
 
@@ -866,7 +866,7 @@ export default function DateTimeRangePicker(props: DateTimeRangePickerProps): Re
   }
 
   function renderClock() {
-    if (isClockOpen === null || disableClock) {
+    if (isClockOpen === null) {
       return null;
     }
 
