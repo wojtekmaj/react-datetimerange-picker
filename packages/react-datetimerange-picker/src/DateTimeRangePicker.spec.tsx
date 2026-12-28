@@ -796,6 +796,20 @@ describe('DateTimeRangePicker', () => {
     );
   });
 
+  it('keeps Calendar open when the enclosing dialog receives focus', async () => {
+    const { container } = await render(
+      <dialog open>
+        <DateTimeRangePicker {...defaultProps} isCalendarOpen />
+      </dialog>,
+    );
+
+    await act(async () => {
+      triggerFocusInEvent(page.getByRole('dialog'));
+    });
+
+    expect(container.querySelector('.react-calendar')).toBeVisible();
+  });
+
   it('closes Calendar component when focused outside', async () => {
     const { container } = await render(<DateTimeRangePicker {...defaultProps} isCalendarOpen />);
 
