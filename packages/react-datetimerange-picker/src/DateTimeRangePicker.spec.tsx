@@ -483,6 +483,27 @@ describe('DateTimeRangePicker', () => {
     },
   );
 
+  it('shows the focused end of the range on the clock', async () => {
+    const { container } = await render(
+      <DateTimeRangePicker
+        {...defaultProps}
+        value={[new Date(2026, 0, 1, 3), new Date(2026, 0, 1, 6)]}
+      />,
+    );
+
+    const hourInputs = page.getByRole('spinbutton', { name: 'hour' });
+
+    await userEvent.click(hourInputs.nth(1));
+
+    const hourHand = container.querySelector('.react-clock__hour-hand');
+
+    expect(hourHand).toHaveStyle('transform: rotate(180deg)');
+
+    await userEvent.click(hourInputs.first());
+
+    expect(hourHand).toHaveStyle('transform: rotate(90deg)');
+  });
+
   it('renders Clock component when given isClockOpen flag', async () => {
     const { container } = await render(<DateTimeRangePicker {...defaultProps} isClockOpen />);
 
